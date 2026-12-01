@@ -7,7 +7,7 @@ namespace Salesfire\Salesfire\Helper\Feed;
  *
  * @category   Salesfire
  * @package    Salesfire_Salesfire
- * @version    1.5.22
+ * @version    1.5.23
  */
 class Generator
 {
@@ -245,6 +245,13 @@ class Generator
 
                 for ($current_page = 1; $current_page <= $total_pages; $current_page++) {
                     $products->setCurPage($current_page);
+
+                    // addMediaGalleryData() loads the collection as soon as it is called, so it
+                    // has to run after the page is set, once per page. Calling it before
+                    // setPageSize() loads the whole catalogue into page 1, and every later page
+                    // then repeats those products.
+                    $products->setFlag('media_gallery_added', false);
+                    $products->addMediaGalleryData();
 
                     foreach ($products as $product) {
                         try {
@@ -535,7 +542,8 @@ class Generator
             ->setStoreId($storeId)
             ->addStoreFilter($storeId)
             ->addMinimalPrice()
-            ->addMediaGalleryData()
+            // Sort on the primary key so each page is a stable slice of the catalogue.
+            ->addAttributeToSort('entity_id', 'ASC')
             ->setPageSize($chunk_size);
 
         return $collection;
