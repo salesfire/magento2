@@ -1,5 +1,11 @@
 # Changelog
 
+### Salesfire v1.5.23
+Released on 2026-12-01
+Released notes:
+
+- Fixed products being duplicated in the product feed
+
 ### Salesfire v1.5.22
 Released on 2026-08-21
 Released notes:
